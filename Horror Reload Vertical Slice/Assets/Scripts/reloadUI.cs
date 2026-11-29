@@ -6,6 +6,7 @@ using System.Collections.Generic;
 public class reloadUI : MonoBehaviour
 {
     public pistolShoot pistolShoot;
+    public GameObject reloadPromptPrefab;
     [SerializeField] private Slider slider;
     [SerializeField] private Camera cam;
     [SerializeField] private Transform player;
@@ -26,6 +27,14 @@ public class reloadUI : MonoBehaviour
         else
         {
             slider.gameObject.SetActive(false);
+        }
+        if (pistolShoot.spawnReloadPrompt)
+        {
+            reloadPromptPrefab.SetActive(true);
+        }
+        else
+        {
+            reloadPromptPrefab.SetActive(false);
         }
         slider.value = pistolShoot.reloadTimer / pistolShoot.reloadTime;
         transform.rotation = cam.transform.rotation;

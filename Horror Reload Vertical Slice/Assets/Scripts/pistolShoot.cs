@@ -12,6 +12,10 @@ public class pistolShoot : MonoBehaviour
     public float reloadTime = 3f;
     public float reloadTimer = 0f;
     bool fullMag = true;
+    bool reloadPrompt = false;
+    public float reloadPromptTimer = 0f;
+    int shotsWhileEmpty = 0;
+    public bool spawnReloadPrompt = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -41,6 +45,23 @@ public class pistolShoot : MonoBehaviour
                 }
             }
         }
+        if (reloadPrompt)
+        {
+            reloadPromptTimer += Time.deltaTime;
+            if (reloadPromptTimer >= 3f)
+            {
+                reloadPrompt = false;
+                reloadPromptTimer = 0f;
+                shotsWhileEmpty = 0;
+            }
+            else if (shotsWhileEmpty >= 3)
+            {
+                spawnReloadPrompt = true;
+                reloadPrompt = false;
+                reloadPromptTimer = 0f;
+                shotsWhileEmpty = 0;
+            }
+        }
     }
 
     public void Shoot(InputAction.CallbackContext cntxt)
@@ -53,6 +74,11 @@ public class pistolShoot : MonoBehaviour
                 Rigidbody2D rb = bullet.GetComponent<Rigidbody2D>();
                 rb.AddForce(transform.up * bulletForce, ForceMode2D.Impulse);
                 currentAmmo--;
+            }
+            else if (currentAmmo <= 0 && !isReloading)
+            {
+                reloadPrompt = true;
+                shotsWhileEmpty++;
             }
         }
     }
@@ -69,11 +95,13 @@ public class pistolShoot : MonoBehaviour
                 }
                 else if (reserveAmmo < maxAmmo)
                 {
+                    spawnReloadPrompt = false;
                     isReloading = true;
                     fullMag = false;
                 }
                 else
                 {
+                    spawnReloadPrompt = false;
                     isReloading = true;
                     fullMag = true;
                 }
