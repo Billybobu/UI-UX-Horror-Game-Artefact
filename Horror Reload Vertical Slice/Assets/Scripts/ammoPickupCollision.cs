@@ -3,7 +3,8 @@ using UnityEngine;
 public class ammoPickupCollision : MonoBehaviour
 {
     public pistolShoot pistolShoot;
-    public 
+    public int ammoToAdd;
+    public ammoPopUp ammoPopUp;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,8 +21,9 @@ public class ammoPickupCollision : MonoBehaviour
     {
         if (other.CompareTag("pistolAmmo"))
         {
-            int ammoToAdd = Random.Range(3, 6); // Randomly add between 3 and 5 ammo
+            ammoToAdd = Random.Range(3, 6); // Randomly add between 3 and 5 ammo
             pistolShoot.reserveAmmo += ammoToAdd;
+            ammoPopUp.SpawnAmmoPopUp();
             Destroy(other.gameObject);
         }
     }
