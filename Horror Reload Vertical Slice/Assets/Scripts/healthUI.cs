@@ -16,7 +16,7 @@ public class healthUI : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        healthBar.value = playerHealth.currentHealth / playerHealth.maxHealth;
+        healthBar.value = playerHealth.currentHealth;
         healthText.text = playerHealth.currentHealth + "/" + playerHealth.maxHealth;
     }
 }
