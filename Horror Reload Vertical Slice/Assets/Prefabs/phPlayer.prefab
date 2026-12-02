@@ -623,6 +623,7 @@ GameObject:
   - component: {fileID: 4307477506654866117}
   - component: {fileID: 5733102779961880383}
   - component: {fileID: 424222064712816937}
+  - component: {fileID: 1363895777206349710}
   m_Layer: 0
   m_Name: phPlayer
   m_TagString: Untagged
@@ -827,6 +828,20 @@ MonoBehaviour:
   pistolShoot: {fileID: 5930715231447173722}
   ammoToAdd: 0
   ammoPopUp: {fileID: 3760180387448309285}
+--- !u!114 &1363895777206349710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6959321335979102610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a775e0783df5b945b2f3fd96bf5a1c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::playerHealth
+  maxHealth: 100
+  currentHealth: 100
 --- !u!1 &7441079051928068657
 GameObject:
   m_ObjectHideFlags: 0
