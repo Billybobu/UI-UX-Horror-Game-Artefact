@@ -626,7 +626,7 @@ GameObject:
   - component: {fileID: 1363895777206349710}
   m_Layer: 0
   m_Name: phPlayer
-  m_TagString: Untagged
+  m_TagString: player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

@@ -5,6 +5,9 @@ TagManager:
   serializedVersion: 3
   tags:
   - pistolAmmo
+  - player
+  - bullet
+  - enemy
   layers:
   - Default
   - TransparentFX
