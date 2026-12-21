@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5560467654958112232}
   - component: {fileID: 1447966830584013863}
   - component: {fileID: 5805258102914748682}
+  - component: {fileID: 2494721107505749688}
   m_Layer: 0
   m_Name: phEnemy
   m_TagString: enemy
@@ -171,3 +172,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::enemyMovement
   speed: 3
   rotationSpeed: 180
+--- !u!114 &2494721107505749688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1271788854520249830}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04f9d110bf722464ebfbbb5faba75a36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::enemyHealth
+  maxHealth: 100
